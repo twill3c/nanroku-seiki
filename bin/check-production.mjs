@@ -7,7 +7,7 @@
  * 実際、OG 画像は 200 で返っていたが Content-Type が
  * application/octet-stream になっており、プレビューに出なかった。
  */
-const BASE = "https://chikuma-seiki.vercel.app";
+const BASE = "https://nanroku-seiki.8peaksstudio.com";
 
 const PAGES = [
   "/",
@@ -32,6 +32,8 @@ for (const path of PAGES) {
     "架空明示": html.includes("架空の企業"),
     "img 0 個": !/<img[\s>]/.test(html),
     "フッタ 5 項目": (html.match(/class="sep"/g) ?? []).length === 4,
+    "社名": html.includes("南麓精機") && html.includes("北杜市"),
+    "旧地名なし": !/佐久|長野県|浅間/.test(html),
     "禁止語なし": !/\d+\s*丁目|\d+\s*番地|0\d{1,4}-\d{2,4}-\d{3,4}|認証番号/.test(html),
   };
   const bad = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);

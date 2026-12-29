@@ -129,7 +129,7 @@ export async function ogImage(route: OgRoute) {
         >
           <div style={{ display: "flex" }}>{content.note}</div>
           <div style={{ display: "flex", color: COLOR.copper, letterSpacing: 4 }}>
-            CHIKUMA SEIKI
+            NANROKU SEIKI
           </div>
         </div>
       </div>

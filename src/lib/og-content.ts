@@ -26,7 +26,7 @@ export type OgContent = {
 export const OG_CONTENT: Record<OgRoute, OgContent> = {
   "/": {
     title: ["止まらない基板を、", "少しずつ、確かに。"],
-    subtitle: "株式会社 千曲精機 ／ 長野県佐久市",
+    subtitle: "株式会社 南麓精機 ／ 山梨県北杜市・八ヶ岳南麓",
     note: "架空の企業のポートフォリオ作品です",
   },
   "/technology": {

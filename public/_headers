@@ -1,0 +1,15 @@
+# no-transform: Cloudflare が、アクセス解析のプログラムをページに差し込むのを断る
+/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+# ファイル名に内容の印が入っているので、長く持たせてよい
+/_next/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# 静的書き出しでは拡張子なしで書かれ、配信側が画像だと判定できない
+/opengraph-image
+  Content-Type: image/png
+
+/technology/opengraph-image
+  Content-Type: image/png

@@ -3,6 +3,7 @@
  *
  * 最初の項目の年は `COMPANY.founded` と一致していなければならない(T-141)。
  * 未来の出来事は書かない(T-142)。
+ * 北杜市は 2004 年の合併でできた市なので、それより前の項目に市名を使わない(T-201)。
  */
 export type Milestone = {
   year: number;
@@ -13,7 +14,7 @@ export type Milestone = {
 export const HISTORY: readonly Milestone[] = [
   {
     year: 1978,
-    title: "佐久市で創業",
+    title: "八ヶ岳南麓で創業",
     body: "電子部品の手挿入と配線加工の下請けとして、従業員 6 名で始まりました。当時の主な仕事は農業機械向けの制御盤の配線です。",
   },
   {

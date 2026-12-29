@@ -2,7 +2,7 @@
  * ヒーローの図(F-01 / N-03)。
  *
  * 写真素材を持たない方針(N-02)なので、トップの主図は式で描く。
- * 題材は「基板の配線 × 佐久平の等高線」— 会社が作っているものと、
+ * 題材は「基板の配線 × 八ヶ岳南麓の等高線」— 会社が作っているものと、
  * 会社が居る場所を一枚に重ねる。
  *
  * 乱数を使わない。線形合同法の擬似乱数を種から回すので、サーバでの静的書き出しと
@@ -116,32 +116,35 @@ export type Contour = { d: string; level: number };
 const CONTOUR_COUNT = 7;
 
 /**
- * 等高線。佐久平は千曲川に向かって落ちる河岸段丘なので、
- * 右下に向かってゆるく下がる帯として描く。正弦の重ね合わせで決めるので
- * 種が同じなら同じ地形になる。
+ * 等高線。八ヶ岳南麓は火山の裾野なので、北(上)の山から南(下)へ
+ * 扇のように張り出す帯として描く。上が北の地図と同じ向きである。
+ *
+ * - 山に近いほど急なので線が詰まり、下るほど間が開く(u の 2 次式)
+ * - 尾根と沢は斜面に沿って下るので、うねりの位相は全部の線で共有する
  */
 export function contourBands(seed: number): Contour[] {
   const rnd = lcg(seed + 101);
   const { w, h } = HERO_VIEWBOX;
   const bands: Contour[] = [];
 
+  const f1 = 3.2 + rnd() * 1.2;
+  const f2 = 7.4 + rnd() * 2.2;
+  const p1 = rnd() * Math.PI * 2;
+  const p2 = rnd() * Math.PI * 2;
+
   for (let k = 0; k < CONTOUR_COUNT; k++) {
-    const base = h * (0.18 + (k / CONTOUR_COUNT) * 0.9);
-    const a1 = 18 + rnd() * 22;
-    const a2 = 6 + rnd() * 10;
-    const f1 = 1.2 + rnd() * 0.9;
-    const f2 = 3.1 + rnd() * 1.7;
-    const p1 = rnd() * Math.PI * 2;
-    const p2 = rnd() * Math.PI * 2;
+    const u = k / (CONTOUR_COUNT - 1);
+    const base = h * (0.04 + 0.45 * u + 0.36 * u * u);
+    const fan = 64 + k * 5;
 
     const pts: string[] = [];
     for (let x = 0; x <= w; x += 20) {
       const t = x / w;
       const y =
         base +
-        a1 * Math.sin(t * Math.PI * f1 + p1) +
-        a2 * Math.sin(t * Math.PI * f2 + p2) +
-        t * 26; // 右へ行くほど下がる(千曲川へ落ちる)
+        fan * Math.sin(t * Math.PI) +
+        (6 + k) * Math.sin(t * Math.PI * f1 + p1) +
+        (3 + k * 0.5) * Math.sin(t * Math.PI * f2 + p2);
       pts.push(`${x} ${Math.round(y * 100) / 100}`);
     }
 

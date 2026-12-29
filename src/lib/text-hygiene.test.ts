@@ -147,7 +147,7 @@ describe("文字種の検査(HC-037)", () => {
     for (const good of [
       "段取り替えの時間を削る",
       "AOI の判定しきい値を機種ごとに詰める",
-      "Chikuma Seiki Co., Ltd.",
+      "Nanroku Seiki Co., Ltd.",
       "ISO 14644 クラス 7 / 209E クラス 10000",
     ]) {
       for (const [name, pattern] of Object.entries(FOREIGN)) {

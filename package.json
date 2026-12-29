@@ -1,12 +1,13 @@
 {
-  "name": "chikuma-seiki",
+  "name": "nanroku-seiki",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "deploy": "pnpm build && wrangler deploy",
+    "check:production": "node bin/check-production.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -24,6 +25,7 @@
     "playwright": "^1.62.1",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "wrangler": "4.177.0"
   }
 }

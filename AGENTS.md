@@ -108,12 +108,13 @@ Conventional Commits(feat/fix/test/docs/refactor/chore)。スキャフォール�
 
 <!-- ここから下はプロジェクト固有。scaffold:block の中は触らないこと -->
 
-## chikuma-seiki 固有の規律
+## nanroku-seiki 固有の規律
 
 ### 何を作っているか
 
-長野県佐久市の**架空の EMS 企業**「株式会社 千曲精機」のコーポレートサイト。
+山梨県北杜市、八ヶ岳南麓の**架空の EMS 企業**「株式会社 南麓精機」のコーポレートサイト。
 ポートフォリオ作品であり、実在企業のサイトではない。詳細は `SPEC.md`。
+`chikuma-seiki`(千曲精機)から移植した。loop_001〜008 は移植元での記録である。
 
 主役は `/technology` の 3 つのデモ(AOI × AI 判定 / 生産計画最適化 / 部品欠品リスク)であり、
 他のページはその文脈を与えるために存在する。**語る代わりに実演する**、が設計の背骨。
@@ -344,6 +345,7 @@ OG 画像のルートを足したら `out/technology` がディレクトリに�
 実際、OG 画像は 200 で返っていたが `Content-Type` が `application/octet-stream` で、
 SNS のプレビューに出なかった。静的書き出しでは `out/opengraph-image` が拡張子なしで
 書かれるため、Vercel が種別を判定できない。`vercel.json` でヘッダを与えて是正した。
+Cloudflare へ移した今は `public/_headers` が同じ役目を持つ(T-211)。
 
 デプロイのたびに `node bin/check-production.mjs` を叩く。
 8 ページの状態コード・架空明示・`<img>` 0 個・フッタ 5 項目・禁止語の不在と、

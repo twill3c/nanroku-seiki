@@ -1,6 +1,6 @@
 import { COMPANY } from "@/data/company";
 
-export const SITE_URL = "https://chikuma-seiki.vercel.app";
+export const SITE_URL = "https://nanroku-seiki.8peaksstudio.com";
 
 /**
  * schema.org の構造化データ(F-13)。

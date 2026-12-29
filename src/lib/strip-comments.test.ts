@@ -43,7 +43,7 @@ describe("コメント除去", () => {
   });
 
   it("コメントの外にある禁止語は残る(ゲートを素通りさせない)", () => {
-    const src = 'const addr = "佐久市中込1丁目2番3号"; // 註';
+    const src = 'const addr = "北杜市長坂町1丁目2番3号"; // 註';
     expect(stripComments(src)).toContain("丁目");
   });
 });

@@ -3,7 +3,7 @@ import { COMPANY } from "./company";
 export const SITE = {
   title: COMPANY.name,
   description:
-    "長野県佐久市の架空の EMS 企業。産業用ロボット向け制御基板と医療機器向けセンサモジュールの受託製造、自動化・データ分析システムの受託開発。AI による外観検査と生産計画最適化のデモを掲載しています。",
+    "山梨県北杜市、八ヶ岳南麓の架空の EMS 企業。産業用ロボット向け制御基板と医療機器向けセンサモジュールの受託製造、自動化・データ分析システムの受託開発。AI による外観検査と生産計画最適化のデモを掲載しています。",
 } as const;
 
 /**
@@ -35,6 +35,8 @@ export function readyNav(): NavItem[] {
 
 /**
  * フリート共通フッタの 5 項目(N-06)。並びと項目数は規約で固定されている。
+ * このサイトは千曲精機(chikuma-seiki)の設定を移したもので、ソースと解説は移植元を指す。
+ * 別の会社名の資料へ黙って飛ばさないよう、文言で移植元のものだと断る(T-200)。
  * `href` が null のものは公開待ち(F-16)。リンクにせず、印だけ出す。
  */
 export type FooterLink = { label: string; href: string | null };
@@ -51,11 +53,11 @@ export const FLEET_FOOTER: readonly FooterLink[] = [
   { label: "MIT License", href: `${REPO_URL}/blob/main/LICENSE` },
   { label: "GitHub", href: REPO_URL },
   {
-    label: "千曲精機の見方",
+    label: "千曲精機版の見方",
     href: "https://claude.ai/code/artifact/83999a9b-9795-4046-bb8e-4abde321abd6",
   },
   {
-    label: "設計図",
+    label: "千曲精機版の設計図",
     href: "https://claude.ai/code/artifact/11e0a957-b4af-4ced-8cdb-708aac365004",
   },
   { label: "App Menu", href: "https://app-menu-amber.vercel.app/" },

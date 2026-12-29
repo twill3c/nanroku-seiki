@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { HERO_VIEWBOX, heroTraces, contourBands } from "./hero";
 
 /*
-  N-03。ヒーローの図は「基板の配線 × 佐久平の等高線」を式で決める。
+  N-03。ヒーローの図は「基板の配線 × 八ヶ岳南麓の等高線」を式で決める。
   乱数を使わないので、サーバでの静的書き出しとブラウザでの再描画が必ず一致する。
   一致しないと Next.js のハイドレーション不整合として現れる。
 */

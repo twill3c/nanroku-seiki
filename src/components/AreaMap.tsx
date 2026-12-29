@@ -2,8 +2,8 @@
  * 所在地の略図(F-06)。
  *
  * **縮尺も座標も持たない。** 実在の区画を指さないための設計であり
- * (SPEC §6)、描くのは位置関係だけ——浅間山を背にして、千曲川が南西から北東へ流れ、
- * 高速道路と新幹線がその間を走る、というところまで。
+ * (SPEC §6)、描くのは位置関係だけ——北に八ヶ岳、南に釜無川。そのあいだの裾野を、
+ * 山側から小海線・中央自動車道・中央本線の順に通る、というところまで。
  * 番地も地図のピンも無い。
  */
 
@@ -63,94 +63,107 @@ export function AreaMap({ className }: { className?: string }) {
       viewBox={`0 0 ${VB.w} ${VB.h}`}
       className={className}
       role="img"
-      aria-label="佐久平の位置関係を示す略図。縮尺は持たない"
+      aria-label="八ヶ岳南麓の位置関係を示す略図。縮尺は持たない"
     >
       <rect width={VB.w} height={VB.h} fill="#0d1620" />
 
-      {/* 段丘。奥から手前へ、千曲川に向かって落ちる */}
-      <g fill="none" stroke="var(--color-seiji)" strokeOpacity="0.16">
-        {[110, 150, 190, 230].map((y, i) => (
+      {/* 裾野。山から南へ扇のように張り出し、下るほど間が開く */}
+      <g fill="none" stroke="var(--color-seiji)" strokeOpacity="0.18">
+        {[84, 112, 148, 192, 244].map((y, i) => (
           <path
             key={y}
-            d={`M0 ${y} C ${VB.w * 0.25} ${y - 14 - i * 3}, ${VB.w * 0.6} ${y + 12 + i * 2}, ${VB.w} ${y - 6 + i * 4}`}
-            strokeWidth={1 + i * 0.3}
+            d={`M0 ${y - 14} Q ${VB.w * 0.52} ${y + 44 + i * 6}, ${VB.w} ${y - 6}`}
+            strokeWidth={1 + i * 0.25}
           />
         ))}
       </g>
 
-      {/* 浅間山 */}
+      {/* 八ヶ岳。一つの峰ではなく、連なりとして描く */}
       <g>
         <path
-          d="M300 96 L360 26 L420 96 Z"
+          d="M176 92 L214 62 L232 70 L262 38 L280 52 L304 22 L326 48 L344 38 L372 66 L390 58 L430 92 Z"
           fill="var(--color-ban)"
           stroke="var(--color-suji)"
         />
-        <path d="M340 50 L360 26 L380 50 L360 44 Z" fill="var(--color-hakuro)" fillOpacity="0.5" />
-        <MapLabel x={430} y={60} color="var(--color-usu)">
-          浅間山
+        <path
+          d="M292 36 L304 22 L316 36 L308 33 L302 38 Z M253 47 L262 38 L270 45 L262 44 Z"
+          fill="var(--color-hakuro)"
+          fillOpacity="0.5"
+        />
+        <MapLabel x={400} y={48} color="var(--color-usu)">
+          八ヶ岳
         </MapLabel>
       </g>
 
-      {/* 千曲川 */}
+      {/* 釜無川。裾野の南の縁を、北西から南東へ流れる */}
       <path
-        /*
-          千曲川は南西から北東へ流れるので、図でも右上へ向かう。
-          ただし浅間山の高さまで上げると山の手前を横切る絵になるので、
-          右端では道路より下に抜ける高さで止める。
-        */
-        d={`M40 ${VB.h - 20} C 120 ${VB.h - 90}, 150 ${VB.h - 150}, 250 ${VB.h - 180} S 420 ${VB.h - 195}, ${VB.w - 30} ${VB.h - 215}`}
+        d="M10 278 C 110 290, 190 326, 300 338 S 470 358, 552 372"
         fill="none"
         stroke="var(--color-seiji)"
         strokeWidth="7"
         strokeOpacity="0.55"
         strokeLinecap="round"
       />
-      <MapLabel x={60} y={VB.h - 34} color="var(--color-seiji)">
-        千曲川
+      <MapLabel x={60} y={318} color="var(--color-seiji)">
+        釜無川
       </MapLabel>
 
-      {/* 上信越自動車道 */}
+      {/* 中央本線 */}
       <path
-        d="M20 300 L200 250 L360 232 L540 196"
-        fill="none"
-        stroke="var(--color-do)"
-        strokeWidth="4"
-      />
-      <MapLabel x={24} y={316} color="var(--color-do)">
-        上信越自動車道
-      </MapLabel>
-
-      {/* 北陸新幹線 */}
-      <path
-        d="M20 216 L180 190 L340 176 L540 150"
+        d="M20 236 L90 240 L260 274 L400 306 L540 340"
         fill="none"
         stroke="var(--color-usu)"
         strokeWidth="2.5"
         strokeDasharray="10 5"
       />
-      <MapLabel x={440} y={140} color="var(--color-usu)" anchor="end">
-        北陸新幹線
+      <MapLabel x={546} y={318} color="var(--color-usu)" anchor="end">
+        中央本線
       </MapLabel>
 
-      {/* 佐久インターチェンジ */}
+      {/* 小海線。中央本線から分かれて、山側へ登る */}
+      <path
+        d="M90 240 C 92 190, 140 164, 215 148 S 400 132, 460 118 S 530 92, 548 74"
+        fill="none"
+        stroke="var(--color-usu)"
+        strokeWidth="2"
+        strokeDasharray="6 4"
+      />
+      <MapLabel x={500} y={132} color="var(--color-usu)">
+        小海線
+      </MapLabel>
+
+      {/* 中央自動車道 */}
+      <path
+        d="M20 188 L180 214 L340 248 L540 292"
+        fill="none"
+        stroke="var(--color-do)"
+        strokeWidth="4"
+      />
+      <MapLabel x={16} y={176} color="var(--color-do)">
+        中央自動車道
+      </MapLabel>
+
+      {/* 三分一湧水。社章の由来 */}
       <g>
-        <path
-          d="M236 244 C 250 236, 258 252, 244 258"
-          fill="none"
-          stroke="var(--color-do)"
-          strokeWidth="2.5"
-        />
-        <circle cx="240" cy="248" r="5" fill="var(--color-do)" />
-        <MapLabel x={252} y={272} color="var(--color-hakuro)">
-          佐久インターチェンジ
+        <circle cx="222" cy="166" r="4" fill="var(--color-seiji)" />
+        <MapLabel x={214} y={188} color="var(--color-seiji)" size={11} anchor="end">
+          三分一湧水
+        </MapLabel>
+      </g>
+
+      {/* 長坂インターチェンジ */}
+      <g>
+        <circle cx="300" cy="239.5" r="5" fill="var(--color-do)" />
+        <MapLabel x={312} y={235} color="var(--color-hakuro)">
+          長坂インターチェンジ
         </MapLabel>
       </g>
 
       {/* 工業団地。位置関係だけを示す帯で、区画は描かない */}
       <g>
         <rect
-          x="150"
-          y="278"
+          x="318"
+          y="160"
           width="150"
           height="52"
           rx="3"
@@ -159,10 +172,10 @@ export function AreaMap({ className }: { className?: string }) {
           stroke="var(--color-hanare)"
           strokeDasharray="4 3"
         />
-        <text x="225" y="308" fontSize="13" fill="var(--color-hanare)" textAnchor="middle">
+        <text x="393" y="184" fontSize="13" fill="var(--color-hanare)" textAnchor="middle">
           工業団地
         </text>
-        <text x="225" y="324" fontSize="10" fill="var(--color-usu)" textAnchor="middle">
+        <text x="393" y="200" fontSize="10" fill="var(--color-usu)" textAnchor="middle">
           この一帯に当社があります
         </text>
       </g>

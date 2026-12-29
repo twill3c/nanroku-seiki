@@ -49,7 +49,7 @@ describe("構造化データ(T-010〜T-013 / F-13)", () => {
 describe("パンくず", () => {
   it("position が 1 から順に振られ、絶対 URL になる", () => {
     const bc = breadcrumbJsonLd([
-      { name: "千曲精機", path: "/" },
+      { name: "南麓精機", path: "/" },
       { name: "技術", path: "/technology" },
     ]);
     expect(bc.itemListElement.map((e) => e.position)).toEqual([1, 2]);

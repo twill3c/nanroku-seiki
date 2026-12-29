@@ -34,7 +34,7 @@ export function HomeView() {
         <div className="relative mx-auto max-w-6xl px-5 py-28 sm:py-36">
           <p className="text-xs tracking-[0.3em] text-do">
             {COMPANY.address.region}
-            {COMPANY.address.locality}
+            {COMPANY.address.locality} {COMPANY.address.area}
           </p>
           {/*
             読点で折り返させる。日本語は語中で割れると読み負荷が上がるので、

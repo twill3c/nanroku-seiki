@@ -181,9 +181,13 @@ export function CompanyView() {
           <AreaMap className="w-full rounded-sm border border-suji" />
           <div>
             <p className="text-sm leading-relaxed text-usu">
-              浅間山を背にして、千曲川に向かって落ちる河岸段丘のうえに佐久平があります。
-              上信越自動車道と北陸新幹線がその中を走り、
-              当社は佐久インターチェンジ付近の工業団地内にあります。
+              八ヶ岳を北に背負い、釜無川に向かってゆるやかに下る裾野が八ヶ岳南麓です。
+              中央自動車道と中央本線が裾野を横切り、小海線が山側へ登っていきます。
+              当社は長坂インターチェンジ付近の工業団地内にあります。
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-usu">
+              社章は、湧き水を三つの村へ等しく分けた三分一湧水に見立てています。
+              一つの源から、三本の配線が同じ太さで出ていきます。
             </p>
             <p className="mt-4 text-sm leading-relaxed text-usu">
               この略図に縮尺はありません。番地も地図のピンも持っていません。

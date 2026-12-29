@@ -1,6 +1,7 @@
 /**
  * 社章。写真素材を持たない(N-02)ので、ロゴも SVG で組む。
- * 「千」の字の三本の横棒を、基板のランドとビアに見立てた形。
+ * 湧き水を三つに等しく分ける八ヶ岳南麓の「三分一湧水」を、
+ * 一つのビアから出る三本の配線に見立てた形。等分なので三本の太さは揃える。
  */
 export function Mark({ className }: { className?: string }) {
   return (
@@ -8,7 +9,7 @@ export function Mark({ className }: { className?: string }) {
       viewBox="0 0 40 40"
       className={className}
       role="img"
-      aria-label="千曲精機の社章"
+      aria-label="南麓精機の社章"
     >
       <rect
         x="1.5"
@@ -20,32 +21,27 @@ export function Mark({ className }: { className?: string }) {
         stroke="var(--color-suji)"
         strokeWidth="1.5"
       />
-      {/* 三本の配線。上ほど細く、下が電源線 */}
+      {/* 源 */}
       <path
-        d="M7 12 L20 12 L26 18 L33 18"
-        fill="none"
-        stroke="var(--color-do)"
-        strokeWidth="1.6"
-        strokeLinecap="square"
-      />
-      <path
-        d="M7 20 L33 20"
+        d="M20 7 L20 14"
         fill="none"
         stroke="var(--color-hanare)"
-        strokeWidth="1.6"
-        strokeLinecap="square"
-      />
-      <path
-        d="M7 28 L14 28 L20 28 L20 34"
-        fill="none"
-        stroke="var(--color-do)"
         strokeWidth="2.6"
         strokeLinecap="square"
       />
+      {/* 三等分。直交と 45 度だけで曲がる */}
+      <path
+        d="M20 14 L20 32 M20 14 L10 24 L10 32 M20 14 L30 24 L30 32"
+        fill="none"
+        stroke="var(--color-do)"
+        strokeWidth="2"
+        strokeLinecap="square"
+      />
       {/* ビア */}
-      <circle cx="20" cy="20" r="3" fill="var(--color-tetsu)" stroke="var(--color-hanare)" strokeWidth="1.4" />
-      <circle cx="26" cy="18" r="1.6" fill="var(--color-do)" />
-      <circle cx="20" cy="28" r="1.6" fill="var(--color-do)" />
+      <circle cx="20" cy="14" r="3" fill="var(--color-tetsu)" stroke="var(--color-hanare)" strokeWidth="1.4" />
+      <circle cx="10" cy="32" r="1.8" fill="var(--color-hanare)" />
+      <circle cx="20" cy="32" r="1.8" fill="var(--color-hanare)" />
+      <circle cx="30" cy="32" r="1.8" fill="var(--color-hanare)" />
     </svg>
   );
 }

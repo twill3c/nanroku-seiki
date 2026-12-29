@@ -1,7 +1,7 @@
 import { HERO_VIEWBOX, contourBands, heroTraces } from "@/lib/hero";
 
 /**
- * トップの主図(F-01)。基板の配線と佐久平の等高線を一枚に重ねる。
+ * トップの主図(F-01)。基板の配線と八ヶ岳南麓の等高線を一枚に重ねる。
  * 種を固定して呼ぶので、静的書き出しと再描画で同じ絵になる(N-03)。
  */
 const SEED = 7;
@@ -16,7 +16,7 @@ export function Hero({ className }: { className?: string }) {
       className={className}
       preserveAspectRatio="xMidYMid slice"
       role="img"
-      aria-label="基板の配線と佐久平の等高線を重ねた図"
+      aria-label="基板の配線と八ヶ岳南麓の等高線を重ねた図"
     >
       <defs>
         <linearGradient id="hero-fade" x1="0" y1="0" x2="1" y2="0">
@@ -43,7 +43,7 @@ export function Hero({ className }: { className?: string }) {
         ))}
       </g>
 
-      {/* 段丘の面。線だけだと地形に見えないので、ごく薄い塗りを重ねる */}
+      {/* 裾野の面。線だけだと地形に見えないので、ごく薄い塗りを重ねる */}
       <g fill="var(--color-seiji)" fillOpacity="0.05" stroke="none">
         {contours.map((c) => (
           <path
