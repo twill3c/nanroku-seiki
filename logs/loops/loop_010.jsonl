@@ -1,0 +1,2 @@
+{"v": "1.2", "ts": "2026-12-29T11:07:26+09:00", "project": "nanroku-seiki", "loop_id": "loop_010", "event": "loop_start", "data": {"goal": "フッタの GitHub・MIT License のリンクを、移植元から nanroku-seiki のリポジトリへ差し替える", "spec_refs": ["F-16", "N-06"], "scaffold_version": "1.13.0", "agent": "claude-opus-5-6"}}
+{"v": "1.2", "ts": "2026-12-29T11:09:06+09:00", "project": "nanroku-seiki", "loop_id": "loop_010", "event": "test_run", "data": {"command": "vitest(2 分割)", "passed": 187, "failed": 0}}

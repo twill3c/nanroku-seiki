@@ -35,13 +35,13 @@ export function readyNav(): NavItem[] {
 
 /**
  * フリート共通フッタの 5 項目(N-06)。並びと項目数は規約で固定されている。
- * このサイトは千曲精機(chikuma-seiki)の設定を移したもので、ソースと解説は移植元を指す。
+ * このサイトは千曲精機(chikuma-seiki)の設定を移したもので、解説 2 本は移植元のものを指す。
  * 別の会社名の資料へ黙って飛ばさないよう、文言で移植元のものだと断る(T-200)。
  * `href` が null のものは公開待ち(F-16)。リンクにせず、印だけ出す。
  */
 export type FooterLink = { label: string; href: string | null };
 
-export const REPO_URL = "https://github.com/twill3c/chikuma-seiki";
+export const REPO_URL = "https://github.com/twill3c/nanroku-seiki";
 
 /**
  * 著作権表示。**リンクの文言には含めない**(規約: MIT License © 2026 坂田哲朗 ・ …)。

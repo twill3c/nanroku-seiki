@@ -4,7 +4,7 @@ import path from "node:path";
 import { stripComments } from "./strip-comments";
 import { HERO_VIEWBOX, contourBands } from "./hero";
 import { SITE_URL } from "./jsonld";
-import { FLEET_FOOTER } from "@/data/site";
+import { FLEET_FOOTER, REPO_URL } from "@/data/site";
 import { COMPANY } from "@/data/company";
 import { HISTORY } from "@/data/history";
 
@@ -27,9 +27,9 @@ const OLD = /千曲|ちくま|chikuma|佐久|長野|信州|浅間|上信越|北�
 
 /**
  * 移植元を指すフッタの行だけは旧名を持ってよい。
- * リンク先(ソースと解説)が実際に千曲精機のものなので、名を隠す方が嘘になる。
+ * リンク先の解説 2 本が実際に千曲精機のものなので、名を隠す方が嘘になる。
  */
-const ALLOWED = /^(label: "千曲精機版の|export const REPO_URL = )/;
+const ALLOWED = /^label: "千曲精機版の/;
 
 describe("所在地の移し替え(T-200・T-201 / SPEC §2)", () => {
   const shipped = walk(path.join(ROOT, "src")).filter(
@@ -59,6 +59,18 @@ describe("所在地の移し替え(T-200・T-201 / SPEC §2)", () => {
     for (const f of FLEET_FOOTER)
       if (f.href?.includes("/artifact/"))
         expect(f.label).toContain("千曲精機版");
+  });
+
+  it("T-203 GitHub と LICENSE のリンクが、このサイト自身のリポジトリを指す", () => {
+    // 期待値の出所: package.json の name(リポジトリ名と揃える規約 — loop_008)
+    const { name } = JSON.parse(
+      readFileSync(path.join(ROOT, "package.json"), "utf8"),
+    );
+    expect(REPO_URL).toBe(`https://github.com/twill3c/${name}`);
+    const href = (label: string) =>
+      FLEET_FOOTER.find((f) => f.label === label)?.href;
+    expect(href("GitHub")).toBe(REPO_URL);
+    expect(href("MIT License")).toBe(`${REPO_URL}/blob/main/LICENSE`);
   });
 
   it("T-201 北杜市の名を、市ができた 2004 年より前の沿革に使わない", () => {

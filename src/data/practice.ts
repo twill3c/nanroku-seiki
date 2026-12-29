@@ -51,9 +51,9 @@ export const PRINCIPLES: readonly Principle[] = [
  * 架空の会社の実績ではなく、この作品そのものの記録である。
  */
 export const PRACTICE_STATS = {
-  loops: 9,
+  loops: 10,
   failures: 29,
-  tests: 186,
+  tests: 187,
   harnessEntries: 5,
 } as const;
 
