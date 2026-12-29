@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南麓精機の見方</title>
+<meta name="claude:search" content="八ヶ岳南麓の架空の電子機器メーカー、南麓精機のサイトの見どころを、八つの項目で案内する読み物。外観検査・生産計画・安全在庫の三つのデモの触り方と、検算の仕方、地形を写した図、架空であることの守り方を説明する。明暗の両方に対応した、紺と銅の落ち着いた一段組み。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #eef1f4;
+    --panel: #e3e8ed;
+    --ink: #131b24;
+    --ink-soft: #4a5866;
+    --rule: #c8d2db;
+    --copper: #96591b;
+    --celadon: #357066;
+    --madder: #a03f37;
+
+    --display: "Zen Old Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --mono: "Roboto Mono", ui-monospace, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620;
+      --panel: #16202c;
+      --ink: #eef2f6;
+      --ink-soft: #94a3b4;
+      --rule: #24313f;
+      --copper: #d09055;
+      --celadon: #6fa8a0;
+      --madder: #d0655c;
+    }
+  }
+
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0f1620;
+    --panel: #16202c;
+    --ink: #eef2f6;
+    --ink-soft: #94a3b4;
+    --rule: #24313f;
+    --copper: #d09055;
+    --celadon: #6fa8a0;
+    --madder: #d0655c;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.9;
+    margin: 0;
+    padding: 0 1.25rem 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 46rem; margin: 0 auto; }
+
+  header.masthead {
+    padding: 4.5rem 0 2.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    color: var(--copper);
+    margin: 0;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 5vw, 2.7rem);
+    line-height: 1.4;
+    text-wrap: balance;
+    margin: 1rem 0 0;
+  }
+  .lede {
+    margin: 1.5rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+  .lede strong { color: var(--ink); font-weight: 500; }
+
+  .visit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    align-items: center;
+  }
+  .visit a {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--paper);
+    background: var(--ink);
+    text-decoration: none;
+    padding: 0.55rem 1.1rem;
+    border-radius: 2px;
+  }
+  .visit a:hover { background: var(--copper); }
+  .visit span { font-size: 0.8rem; color: var(--ink-soft); }
+
+  .stop { padding: 3rem 0 0; }
+  .stop-head {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0 1rem;
+    align-items: baseline;
+  }
+  .stop-num {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--copper);
+    border-top: 2px solid var(--copper);
+    padding-top: 0.4rem;
+  }
+  .stop h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .stop-where {
+    grid-column: 2;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin: 0.35rem 0 0;
+  }
+  .stop-body { grid-column: 2; }
+  .stop p { margin: 1rem 0 0; }
+
+  .pull {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border-left: 2px solid var(--copper);
+    border-radius: 0 2px 2px 0;
+  }
+  .pull p { margin: 0; font-size: 0.94rem; }
+  .pull p + p { margin-top: 0.75rem; }
+
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .good { color: var(--celadon); }
+  .bad { color: var(--madder); }
+  .key { color: var(--copper); font-weight: 500; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0 0;
+    font-size: 0.9rem;
+  }
+  .scroll { overflow-x: auto; }
+  th, td {
+    text-align: left;
+    padding: 0.55rem 0.9rem 0.55rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--copper);
+  }
+  td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  footer.end {
+    margin: 5rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  footer.end p { margin: 0.5rem 0 0; }
+  footer.end a { color: var(--copper); }
+
+  .notice {
+    margin: 2.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+
+  a:focus-visible, .visit a:focus-visible {
+    outline: 2px solid var(--copper);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">見方の案内</p>
+  <h1>語る代わりに、動かす</h1>
+  <p class="lede">
+    <strong>株式会社 南麓精機</strong>は、山梨県北杜市、八ヶ岳南麓にあることになっている架空の
+    EMS(電子機器受託製造)企業です。そのコーポレートサイトを作りました。
+    ポートフォリオ作品であり、実在の企業ではありません。
+  </p>
+  <p class="lede">
+    見どころは会社案内の体裁ではなく、<strong>この会社が事業として掲げている技術が、
+    サイト上で実際に動く</strong>ところにあります。「AI で外観検査の精度を上げています」と
+    書くサイトは無数にありますが、その判定がページ上で動くサイトは滅多にありません。
+  </p>
+  <div class="visit">
+    <a href="https://nanroku-seiki.8peaksstudio.com/technology">技術のページへ</a>
+    <a href="https://nanroku-seiki.8peaksstudio.com/">トップへ</a>
+    <span>八つのページのうち、最初に開くならここです</span>
+  </div>
+</header>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">01</p>
+    <h2>しきい値を動かすと、見逃しと過検出が入れ替わる</h2>
+    <p class="stop-where">/technology — デモ 01「自動光学検査と AI」</p>
+    <div class="stop-body">
+      <p>
+        基板の 48 点をカメラで見て、不良かどうかを判定します。判定しきい値のつまみを
+        右へ動かすと厳しくなり、良品まで弾きはじめます。左へ動かすと甘くなり、
+        不良が通り抜けます。<span class="bad">赤</span>が捕まえた不良、
+        <span class="key">銅色</span>が弾いてしまった良品、破線の輪が見逃した不良です。
+      </p>
+      <p>
+        ここで見ていただきたいのは、<strong>片方を減らすともう片方が増える</strong>という
+        だけの話ではありません。検査器を「ルールベース単独」から「AI 併用」に切り替えると、
+        <span class="key">ROC 曲線そのものが動きます</span>。しきい値の調整と検査器の性能は
+        別の話だ、というのがこの図の主張です。
+      </p>
+      <div class="pull">
+        <p>
+          この模型で AI が効いているのは、欠陥を余計に見つけるからではありません。
+          <strong>良品なのに上がってしまう見かけの信号</strong>——部品の刻印のかすれ、
+          レジストの色むら、基板のわずかな反り——を割り引けるからです。
+          過検出の正体はそれで、AI の効き目もそこにあります。
+        </p>
+        <p>
+          画面の下に「現場に出る形」が出ます。過検出率がそのまま目視再検査の時間に
+          換算され、検査器を替えたときの増減が出ます。<strong>精度の話を工数の話に
+          翻訳する</strong>ところまでが、この節の主題です。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">02</p>
+    <h2>投入順を変えるだけで、一日に作れる枚数が変わる</h2>
+    <p class="stop-where">/technology — デモ 02「段取り替えと生産計画」</p>
+    <div class="stop-body">
+      <p>
+        多品種少量では、機械が動いている時間より次の機種に切り替えている時間の方が
+        長い日があります。切り替えの実体はフィーダの載せ替えなので、このデモでは
+        段取り時間を「前の機種と部品構成がどれだけ違うか」——部品集合の対称差——で
+        決めています。似た機種を続けて流せば載せ替えが減ります。
+      </p>
+      <p>
+        表の四行を見比べてください。<span class="key">貪欲法は段取りが最小</span>なのに
+        遅れが 3.0 時間出ます。<span class="key">総当たりは段取りが 3 分多い代わりに、
+        遅れが 11 分まで縮みます</span>(開いたときの条件での値です)。段取りを詰めることと納期を守ることは別の目的だ、というのが数字に出ます。
+      </p>
+      <div class="pull">
+        <p>
+          ジョブ数のつまみを 9 件以上にすると、「総当たり(厳密解)」のボタンが
+          押せなくなります。<strong>16 件の投入順は 2.1 × 10<sup>13</sup> 通り</strong>あり、
+          全部試すことはできません。ここから先は「最適か分からないが十分よい解」を
+          取るしかない——その境目が画面の上で見えるようにしてあります。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">03</p>
+    <h2>納期が四倍になっても、在庫は二倍で済む</h2>
+    <p class="stop-where">/technology — デモ 03「部品の欠品リスクと安全在庫」</p>
+    <div class="stop-body">
+      <p>
+        半導体の一部は納期が数か月単位で動き、一点でも欠ければ基板が組めません。
+        在庫を厚くすれば欠品は減りますが、多品種少量では機種ごとの専用部品を抱える
+        ことになり、そのまま資金が寝ます。
+      </p>
+      <p>
+        安全在庫は <span class="num key">z · σ · √L</span> という一本の式で決まります。
+        リードタイム L の<strong>平方根</strong>に比例するので、納期が四倍でも在庫は
+        二倍で済みます。ただし単価の高い長納期部品では、その二倍がそのまま金額になります。
+        制御用マイコン(納期 26 週)が <span class="num">70 万円</span>、
+        チップ抵抗(納期 2 週)が <span class="num">2,931 円</span>。
+        <strong>納期の差が、そのまま金額の差</strong>です。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">04</p>
+    <h2>数字が正しいことを、どう確かめているか</h2>
+    <p class="stop-where">/technology — 各デモの「この計算の確かめ方」</p>
+    <div class="stop-body">
+      <p>
+        デモは動くだけなら飾りです。三つのデモには、それぞれ
+        <strong>実装とは別の経路で同じ答えに着く検算</strong>を置いてあります。
+        同じ関数をもう一度呼んで比べても検算にはなりません。
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>デモ</th><th>実装の経路</th><th>検算の経路</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>外観検査</td>
+              <td>ROC 曲線を台形で積分して AUC を出す</td>
+              <td>曲線を経由せず、順位の対を総当たりする(Mann-Whitney U)</td>
+            </tr>
+            <tr>
+              <td>生産計画</td>
+              <td>貪欲法と局所探索で投入順を組む</td>
+              <td>7 件なら全順列 5,040 通りを総当たりして厳密最適解を出す</td>
+            </tr>
+            <tr>
+              <td>安全在庫</td>
+              <td>閉形式 <span class="num">z · σ · √L</span> で発注点を決める</td>
+              <td>週ごとに需要を引いて足し、欠品したサイクルを数える</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pull">
+        <p>
+          三つ目には落とし穴がありました。最初、シミュレーションの側も
+          <span class="num">σ√L</span> という集約則を使って需要を一度に引いていたのです。
+          すると欠品の判定が恒等式に還元され、<strong>テストは緑なのに何も検査していない</strong>
+          状態になります。検査したい当のものを前提に使ってはいけません。
+          週ごとに引いて足す形に直しました。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">05</p>
+    <h2>写真を一枚も使っていない</h2>
+    <p class="stop-where">全ページ</p>
+    <div class="stop-body">
+      <p>
+        架空の会社なので工場の写真がありません。図版はすべて式で描いています——
+        トップの基板配線と八ヶ岳の裾野の等高線、実装ラインの蛇行図、クリーンルームの気流断面、
+        所在地の略図、OG 画像まで。<code class="num">&lt;img&gt;</code> タグは全ページで
+        <span class="num">0</span> 個です。
+      </p>
+      <p>
+        乱数も使っていません。<code class="num">Math.random</code> を禁止するテストがあり、
+        図は種から回す擬似乱数で決めます。サーバでの書き出しとブラウザでの再描画が
+        必ず一致するので、絵がちらつきません。
+      </p>
+      <p>
+        ライン図の配線は<strong>直交と 45 度だけで曲がります</strong>。
+        基板の配線は鋭角に曲げない、という実際の約束をそのまま形にしたもので、
+        これもテストで固定してあります。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">06</p>
+    <h2>八ヶ岳南麓を、図の中に入れてある</h2>
+    <p class="stop-where">トップ、/company — 「所在地」、左上の社章</p>
+    <div class="stop-body">
+      <p>
+        トップの背景は、基板の配線と八ヶ岳の裾野の等高線を重ねたものです。
+        火山の裾野なので、線は<strong>山に近いほど詰まり、下るほど間が開きます</strong>。
+        扇のように南へ張り出す形まで含めて式で決め、線どうしが交わらないことも
+        テストで確かめています。
+      </p>
+      <p>
+        会社案内の略図は、北に八ヶ岳、南に釜無川。そのあいだを山側から
+        小海線、中央自動車道、中央本線が通ります。社章は、湧き水を三つの村へ
+        等しく分けた<span class="key">三分一湧水</span>の見立てで、
+        一つの源から三本の配線が同じ太さで出ていきます。
+      </p>
+      <div class="pull">
+        <p>
+          沿革の最初は「北杜市で創業」ではなく<strong>「八ヶ岳南麓で創業」</strong>です。
+          北杜市は 2004 年の合併でできた市で、創業の 1978 年にはまだありません。
+          2004 年より前の項目に市の名前を書くと、テストが落ちます。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">07</p>
+    <h2>架空であることを、書くのではなく守っている</h2>
+    <p class="stop-where">全ページのフッタ・会社案内・お問い合わせ・構造化データ</p>
+    <div class="stop-body">
+      <p>
+        製造業のサイトは飲食店より実在誤認の害が大きい——取引・与信・採用に使われうる
+        からです。そこで、書かないと決めるだけでなく、<strong>書いたらテストが落ちる</strong>
+        状態にしてあります。
+      </p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>禁じているもの</th><th>理由</th></tr></thead>
+          <tbody>
+            <tr><td>番地・電話番号</td><td>実在の区画・連絡先を指さない</td></tr>
+            <tr><td>認証番号</td><td>認証詐称になりうる(制度の説明は可)</td></tr>
+            <tr><td>資本金・売上高の額</td><td>与信情報として誤用されうる</td></tr>
+            <tr><td>構造化データの連絡先</td><td>機械に拾われて検索結果や地図に出る</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        会社概要の表は、番地や資本金の<strong>欄をそもそも持ちません</strong>。
+        所在地の略図には縮尺も座標も地図のピンもありません。
+        お問い合わせのフォームは、送信先を型としても定数としても持たないので、
+        うっかり繋ぐことができません。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="stop">
+  <div class="stop-head">
+    <p class="stop-num">08</p>
+    <h2>失敗を隠していない</h2>
+    <p class="stop-where">/technology — 「このサイト自体の記録」</p>
+    <div class="stop-body">
+      <p>
+        技術のページの最後に、このサイトを作ったときの実測が出ています。
+        <span class="num">11</span> ループ、記録した失敗 <span class="num">30</span> 件、
+        テスト <span class="num">188</span> 件、仕組みの改訂 <span class="num">5</span> 件。
+        架空の会社の実績ではなく、リポジトリのループログを数え直した数字で、
+        <strong>テストがログと突き合わせています</strong>。ずれると落ちます。
+      </p>
+      <div class="pull">
+        <p>
+          内訳で目を引くのは、「テストの誤検出」<span class="num">5</span> 件と
+          「テストの穴」<span class="num">3</span> 件です。
+          <strong>検査そのものが間違っていた回数が 8 件</strong>で、実装の誤り
+          <span class="num">11</span> 件に次ぐ多さです。実装を疑うのと同じくらい、
+          検査を疑う必要があるということです。
+        </p>
+      </div>
+      <p>
+        たとえば禁止語の検査は、五回のループのあいだ「違反 0 件」で緑でした。
+        あとから「必ず捕まえるべき悪い例」を対に置いたところ、初回で穴が出ました——
+        電話番号のパターンがフリーダイヤルを取りこぼしていたのです。
+        <strong>違反が無いことと、検査できていることは違います。</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>このサイトは架空の企業のポートフォリオ作品です。</strong>
+  同名・類似名の実在企業とは一切関係がなく、記載の設備・実績・沿革はすべて創作です。
+  デモに出る数値も模擬データによるもので、実際の検査結果・生産実績・調達実績では
+  ありません。
+</div>
+
+<footer class="end">
+  <p>制作 坂田哲朗 ／ MIT License © 2026</p>
+  <p>
+    <a href="https://nanroku-seiki.8peaksstudio.com/">nanroku-seiki.8peaksstudio.com</a>
+    ・
+    <a href="https://github.com/twill3c/nanroku-seiki">GitHub</a>
+  </p>
+</footer>
+
+</div>
+
+</body></html>

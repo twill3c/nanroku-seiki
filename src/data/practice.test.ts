@@ -94,6 +94,24 @@ describe("開発の進め方(F-12)", () => {
     }
   });
 
+  it("T-205 文章の中の件数が、集計と食い違わない", () => {
+    // loop_009 で表だけ直し、本文の「9 件」を残して公開した。
+    // 表と同じ数を文章に書いている所を、分類名から機械的に探して照合する。
+    const view = readFileSync(
+      path.resolve(__dirname, "../views/TechnologyView.tsx"),
+      "utf8",
+    );
+    const prose = view + PRINCIPLES.map((p) => p.example).join("\n");
+    let found = 0;
+    for (const row of FAILURE_BREAKDOWN) {
+      for (const m of prose.matchAll(new RegExp(`${row.label} (\\d+) 件`, "g"))) {
+        found++;
+        expect(Number(m[1]), m[0]).toBe(row.count);
+      }
+    }
+    expect(found, "照合する文章が見つかっていない").toBeGreaterThan(0);
+  });
+
   it("どの原則にも、このサイトでの実例が付いている", () => {
     for (const p of PRINCIPLES) {
       expect(p.body.length, p.id).toBeGreaterThan(40);

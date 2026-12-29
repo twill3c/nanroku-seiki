@@ -16,6 +16,11 @@ import {
  * 各デモには (1) 何が難しいのか (2) 模擬である旨 (3) 正しさを何で担保しているか
  * の三つを必ず添える。三つ目が無いと、動くだけの飾りになる。
  */
+/** 検査そのものが間違っていた回数。本文に直書きすると集計とずれる(T-205) */
+const checkFailures = FAILURE_BREAKDOWN.filter((f) =>
+  f.code.startsWith("VERIF-"),
+).reduce((sum, f) => sum + f.count, 0);
+
 export function TechnologyView() {
   const it = HEADCOUNT.find((d) => d.id === "it")!;
   const aoi = DEMOS.find((d) => d.id === "aoi")!;
@@ -220,8 +225,8 @@ export function TechnologyView() {
               <span className="text-hanare">
                 記録していない失敗は、次に同じ形で戻ってきます。
               </span>
-              上の内訳で「テストの誤検出」と「テストの穴」が合わせて 8 件ある
-              — 検査そのものが間違っていた回数です。実装の誤り 9 件と並ぶ多さで、
+              上の内訳で「テストの誤検出」と「テストの穴」が合わせて {checkFailures} 件ある
+              — 検査そのものが間違っていた回数です。{FAILURE_BREAKDOWN[0].label} {FAILURE_BREAKDOWN[0].count} 件に次ぐ多さで、
               実装を疑うのと同じくらい、検査を疑う必要があります。
             </p>
           </div>

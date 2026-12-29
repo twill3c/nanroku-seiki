@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>南麓精機の設計図</title>
+<meta name="claude:search" content="八ヶ岳南麓の架空の電子機器メーカー、南麓精機のサイトがどう組まれているかの設計記録。四つの層の関係図、三つのデモの検算方法、書いたらテストが落ちる決まり、移植で変えたもの、失敗の内訳、技術の構成を表と図で説明する。明暗の両方に対応した、紺と銅の一段組み。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #eef1f4;
+    --panel: #e3e8ed;
+    --ink: #131b24;
+    --ink-soft: #4a5866;
+    --rule: #c8d2db;
+    --copper: #96591b;
+    --celadon: #357066;
+    --madder: #a03f37;
+
+    --display: "Zen Old Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+    --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+    --mono: "Roboto Mono", ui-monospace, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0f1620;
+      --panel: #16202c;
+      --ink: #eef2f6;
+      --ink-soft: #94a3b4;
+      --rule: #24313f;
+      --copper: #d09055;
+      --celadon: #6fa8a0;
+      --madder: #d0655c;
+    }
+  }
+
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0f1620;
+    --panel: #16202c;
+    --ink: #eef2f6;
+    --ink-soft: #94a3b4;
+    --rule: #24313f;
+    --copper: #d09055;
+    --celadon: #6fa8a0;
+    --madder: #d0655c;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.85;
+    margin: 0;
+    padding: 0 1.25rem 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 52rem; margin: 0 auto; }
+
+  header.masthead { padding: 4.5rem 0 2.5rem; border-bottom: 1px solid var(--rule); }
+  .eyebrow { font-size: 0.7rem; letter-spacing: 0.28em; color: var(--copper); margin: 0; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.4;
+    text-wrap: balance;
+    margin: 1rem 0 0;
+  }
+  .lede { margin: 1.4rem 0 0; color: var(--ink-soft); font-size: 1rem; }
+  .lede strong { color: var(--ink); font-weight: 500; }
+
+  section { padding: 3.25rem 0 0; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    margin: 0;
+    padding-top: 0.5rem;
+    border-top: 2px solid var(--copper);
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin: 2rem 0 0;
+  }
+  p { margin: 1rem 0 0; }
+
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--panel);
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+  }
+  .key { color: var(--copper); font-weight: 500; }
+  .good { color: var(--celadon); }
+  .bad { color: var(--madder); }
+
+  .scroll { overflow-x: auto; margin: 1.5rem 0 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 30rem; }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th { font-weight: 500; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--copper); }
+  td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  figure { margin: 2rem 0 0; }
+  figure svg { max-width: 100%; height: auto; display: block; }
+  figcaption {
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .pull {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border-left: 2px solid var(--copper);
+    border-radius: 0 2px 2px 0;
+    font-size: 0.94rem;
+  }
+  .pull p { margin: 0; }
+  .pull p + p { margin-top: 0.75rem; }
+
+  ul { margin: 1rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.4rem 0 0; }
+
+  footer.end {
+    margin: 5rem 0 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+  footer.end p { margin: 0.5rem 0 0; }
+  footer.end a, .lede a { color: var(--copper); }
+
+  a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">設計の記録</p>
+  <h1>確かめ方を先に決める</h1>
+  <p class="lede">
+    <strong>南麓精機</strong>は、山梨県北杜市、八ヶ岳南麓にあることになっている架空の EMS 企業の
+    コーポレートサイトです。ここには、その中身がどう組まれているかを書きます——
+    どの層が何を持ち、どの数字を何で検算し、何を書いたらテストが落ちるようにしてあるか。
+  </p>
+  <p class="lede">
+    見どころの案内は<a href="https://claude.ai/code/artifact/bea05cb0-19df-4448-a3a2-f6c630367e79">「南麓精機の見方」</a>にあります。
+    ソースは <a href="https://github.com/twill3c/nanroku-seiki">GitHub</a>、
+    本番は <a href="https://nanroku-seiki.8peaksstudio.com/">nanroku-seiki.8peaksstudio.com</a>。
+  </p>
+</header>
+
+<section>
+  <h2>層と、そこに置いたもの</h2>
+  <p>
+    Next.js 15 の App Router を静的書き出し(<code>output: "export"</code>)で使っています。
+    公開先は Cloudflare Workers の静的配信です。サーバ関数を一つも持たないので、
+    実行時の計算が起きません。
+    層の分け方は一つの規則から来ています——<span class="key">計算は DOM を知らない</span>。
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 720 330" role="img" aria-label="データ層・計算層・部品層・ページ層の四層と、そこに掛かる三つのゲートの関係図">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+        </marker>
+        <marker id="ar-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="var(--copper)"/>
+        </marker>
+      </defs>
+
+      <g font-family="'Zen Kaku Gothic New', sans-serif" font-size="12.5" fill="currentColor">
+
+        <!-- 四層 -->
+        <rect x="40" y="24" width="330" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="56" y="46">data/ — 会社設定・工程・沿革・求人</text>
+        <text x="56" y="64" font-size="11" opacity="0.72">数字はここだけが持つ。ID で相互参照する</text>
+
+        <rect x="40" y="98" width="330" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="56" y="120">lib/ — 純関数(検査・計画・在庫・図の生成)</text>
+        <text x="56" y="138" font-size="11" opacity="0.72">DOM を知らない。乱数は種から回す</text>
+
+        <rect x="40" y="172" width="330" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="56" y="194">components/ — 操作と表示だけ</text>
+        <text x="56" y="212" font-size="11" opacity="0.72">計算を持たない。lib を呼ぶ</text>
+
+        <rect x="40" y="246" width="330" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="56" y="268">app/ + views/ — 八つのページ</text>
+        <text x="56" y="286" font-size="11" opacity="0.72">静的書き出し。サーバ関数なし</text>
+
+        <!-- 依存の向き -->
+        <line x1="205" y1="98" x2="205" y2="80" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+        <line x1="205" y1="172" x2="205" y2="154" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+        <line x1="205" y1="246" x2="205" y2="228" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+        <text x="215" y="92" font-size="10.5" opacity="0.72">参照する</text>
+        <text x="215" y="166" font-size="10.5" opacity="0.72">参照する</text>
+        <text x="215" y="240" font-size="10.5" opacity="0.72">参照する</text>
+
+        <!-- ゲート -->
+        <g stroke="var(--copper)" fill="var(--copper)">
+          <rect x="450" y="24" width="230" height="52" rx="3" fill="none" stroke-width="1.4"/>
+          <rect x="450" y="98" width="230" height="52" rx="3" fill="none" stroke-width="1.4"/>
+          <rect x="450" y="172" width="230" height="52" rx="3" fill="none" stroke-width="1.4"/>
+        </g>
+        <g fill="var(--copper)">
+          <text x="466" y="46">架空明示ゲート</text>
+          <text x="466" y="64" font-size="11">番地・電話・認証番号・資本金を禁じる</text>
+          <text x="466" y="120">二経路一致のオラクル</text>
+          <text x="466" y="138" font-size="11">別の道筋で同じ値に着くことを要求する</text>
+          <text x="466" y="194">文字種・外部通信の検査</text>
+          <text x="466" y="212" font-size="11">キリル混入と実行時 fetch を落とす</text>
+        </g>
+
+        <line x1="450" y1="50" x2="378" y2="50" stroke="var(--copper)" stroke-width="1.4" marker-end="url(#ar-c)"/>
+        <line x1="450" y1="124" x2="378" y2="124" stroke="var(--copper)" stroke-width="1.4" marker-end="url(#ar-c)"/>
+        <line x1="450" y1="198" x2="378" y2="198" stroke="var(--copper)" stroke-width="1.4" marker-end="url(#ar-c)"/>
+
+        <text x="450" y="256" font-size="11" fill="var(--copper)">ゲートは走査対象が空でないことも検査する</text>
+        <text x="450" y="274" font-size="11" fill="var(--copper)">(「違反 0 件」と「検査していない」を区別する)</text>
+      </g>
+    </svg>
+    <figcaption>
+      依存は下から上への一方向で、計算層は DOM を知らない。銅色の三つはテストで、
+      左向きの矢印はそれぞれが走査する層を指している。ゲートが空振りしていないことを
+      別のケースで確かめる、というのがこの図でいちばん効いている部分。
+    </figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>三つのデモと、そのオラクル</h2>
+  <p>
+    デモは動くだけなら飾りです。<strong>実装とは別の経路で同じ答えに着くこと</strong>を、
+    それぞれに要求しています。同じ関数をもう一度呼んで比べるのは検算ではありません。
+  </p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>デモ</th><th>実装</th><th>オラクル</th><th class="n">規模</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>外観検査<br><span style="font-size:0.85em;opacity:0.7">AOI × AI</span></td>
+          <td>ROC 曲線を台形で積分した AUC</td>
+          <td>順位対を総当たりした AUC(Mann-Whitney U)が <code>1e-9</code> 以内で一致</td>
+          <td class="n">50 種の基板</td>
+        </tr>
+        <tr>
+          <td>生産計画<br><span style="font-size:0.85em;opacity:0.7">段取り替え</span></td>
+          <td>貪欲法 → 二点交換と一点移動の局所探索</td>
+          <td>全順列 5,040 通りの厳密最適解を発見的解法が下回らない</td>
+          <td class="n">48 通りの条件</td>
+        </tr>
+        <tr>
+          <td>安全在庫<br><span style="font-size:0.85em;opacity:0.7">欠品リスク</span></td>
+          <td>閉形式 <code>z·σ·√L</code> で発注点を決める</td>
+          <td>週ごとに需要を引いて足した欠品率が <code>1−Φ(z)</code> と一致</td>
+          <td class="n">4,000 サイクル</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pull">
+    <p>
+      <strong>三つ目は一度、循環していました。</strong>シミュレーションの側も
+      <code>N(μL, σ√L)</code> という集約分布から需要を一度に引いていたのです。
+      すると欠品の判定が <code>Z &gt; z</code> に還元され、<code>1−Φ(z)</code> との一致が
+      ほぼ恒等式になります。テストは緑で、4,000 サイクルという立派な数字も出る。
+      それでも何も検査していません。
+    </p>
+    <p>
+      このデモの主張は「ばらつきはリードタイムの平方根で効く」であり、その根拠が
+      <code>σ√L</code> です。<span class="key">検査したい当のものを前提に使っていた</span>
+      わけで、週ごとに引いて足す形に直しました。
+      新しいオラクルを書いたら、これを一度疑う必要があります。
+    </p>
+  </div>
+
+  <h3>模型を強くしすぎない</h3>
+  <p>
+    外観検査のデモは最初、AI 併用の AUC が <span class="num">1.000</span> に張り付き、
+    ROC が完全な直角になっていました。「AI は万能」という嘘の絵です。
+    パラメータを弱め、<span class="num">50</span> 種の基板のうち完全分離が
+    <span class="num">5</span> 種を超えないことをテストで固定しました(実測は <span class="num">2</span> 種)。
+    いまはルールベース中央値 <span class="num">0.837</span>、
+    AI 併用 <span class="num">0.956</span> です。
+  </p>
+
+  <h3>「操作しても何も変わらない」を禁じる</h3>
+  <p>
+    生産計画のデモでは、納期を総所要時間と無関係な一様分布で振ったせいで、
+    どう並べても全ジョブが間に合ってしまいました。計算は正しく、オラクルとも
+    一致していた——<strong>壊れていたのは問題設定の方</strong>です。
+    いまは三つの不変量を置いてあります: 受注順なら必ずどれかが落ちる、
+    重み 0 と 1 で投入順が変わる、段取り最小の解は納期優先より遅れが大きい。
+  </p>
+</section>
+
+<section>
+  <h2>書いたら落ちるようにしてあるもの</h2>
+  <p>
+    架空の企業のサイトなので、実在誤認を避けることが機能要件になります。
+    「書かない」と決めるだけでは足りないので、書いたらテストが落ちる形にしました。
+  </p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>検査</th><th>落とすもの</th><th>仕掛け</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>架空明示ゲート</td>
+          <td>番地・電話番号・認証番号・資本金の額</td>
+          <td>各パターンに<span class="key">陽性対照</span>を対で持たせ、パターン自身も検査する</td>
+        </tr>
+        <tr>
+          <td>写真の禁止</td>
+          <td><code>.jpg .png .webp</code> 等の存在</td>
+          <td>ソース樹を走査。<code>&lt;img&gt;</code> は全ページ 0 個</td>
+        </tr>
+        <tr>
+          <td>決定性</td>
+          <td><code>Math.random</code> の使用</td>
+          <td>種から回す擬似乱数だけを許す</td>
+        </tr>
+        <tr>
+          <td>文字種</td>
+          <td>キリル・ハングル・タイ文字の混入</td>
+          <td>行単位の除外マーカー。<span class="key">不要なマーカーも落とす</span></td>
+        </tr>
+        <tr>
+          <td>実行時の外部通信</td>
+          <td><code>fetch</code> / <code>XMLHttpRequest</code> / <code>WebSocket</code></td>
+          <td>ビルド時の例外は OG フォント取得の 1 ファイルだけ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pull">
+    <p>
+      <strong>この形になるまでに、ゲートは三度こちらを撃ちました。</strong>
+      「番地を持たない」と書いた<em>コメント</em>、「番地は掲載していません」という
+      <em>本文</em>、そしてその事故を記録した<em>文書</em>。いずれも
+      「検査が、検査について書いた文章を撃つ」という同じ型です。
+    </p>
+    <p>
+      コメントは走査対象から外し(バンドル時に落ちて読者に届かないので)、
+      パターンは数字を要求する形に絞り、文書には行単位の除外マーカーを用意しました。
+      ただし<span class="key">マーカーが不要な行に付いていたら落ちる</span>ようにも
+      してあります。緩める仕掛けには、緩みすぎを止める仕掛けが要ります。
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2>場所を移したときに、変えたものと守ったもの</h2>
+  <p>
+    このサイトは、長野県佐久市の架空の企業「千曲精機」のサイトを、八ヶ岳南麓へ
+    移したものです。事業・人数・デモの計算は変えず、土地に結びつく部分と配信先だけを
+    差し替えました。社名は本文だけでなく、図・画像・構造化データにも散っています。
+    <strong>一つ残れば、どこの会社か分からなくなる</strong>ので、残りは機械に探させます。
+  </p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>変えたもの</th><th>いまの形</th><th>落ちる条件</th></tr></thead>
+      <tbody>
+        <tr><td>社名と地名</td><td>南麓精機、山梨県北杜市</td><td>出荷するソースに旧社名・旧地名が残っている</td></tr>
+        <tr><td>トップの地形</td><td>河岸段丘から、火山の裾野へ</td><td>中央が南へ張り出さない、下るほど間が開かない、線が交わる</td></tr>
+        <tr><td>沿革</td><td>1978 年「八ヶ岳南麓で創業」</td><td>市ができた 2004 年より前に「北杜市」と書く</td></tr>
+        <tr><td>配信先</td><td>Vercel から Cloudflare Workers へ</td><td>配信設定のドメインと、ページに書く URL が違う</td></tr>
+        <tr><td>OG 画像</td><td><code>_headers</code> で種別を指定</td><td><code>image/png</code> の指定が無い</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>十一回のループと、三十件の失敗</h2>
+  <p>
+    七段階のプロトコル(計画・文脈読込・テスト先行・実装・検証・文書同期・完了)で
+    十一回まわしました。うち八回は、移植元の千曲精機を作ったときのものです。失敗は気づいた瞬間に分類して記録し、
+    <strong>同じ分類が二度目になったら仕組みの側を直します</strong>。
+  </p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>分類</th><th class="n">件数</th><th>代表的なもの</th></tr></thead>
+      <tbody>
+        <tr><td>実装の誤り</td><td class="n">11</td><td>図のラベルが経路と矛盾、表だけ直して本文の件数を残した</td></tr>
+        <tr><td class="bad">テストの誤検出</td><td class="n">5</td><td>ゲートが自分の方針コメントを撃つ、オラクルの循環</td></tr>
+        <tr><td>環境の癖</td><td class="n">5</td><td>作業ディレクトリの持ち越し、パス変換で引数が化ける</td></tr>
+        <tr><td>道具の誤用</td><td class="n">4</td><td>多段エスケープで正規表現が制御文字に潰れる</td></tr>
+        <tr><td class="bad">テストの穴</td><td class="n">3</td><td>検査が空振りしたまま五ループ緑だった</td></tr>
+        <tr><td>仕様の不備</td><td class="n">2</td><td>オラクルの条項が弱い、実行時とビルド時を区別していない</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    赤で示した二つを足すと <span class="num bad">8</span> 件——
+    <strong>検査そのものが間違っていた回数</strong>です。実装の誤りに次ぐ多さです。
+    実装を疑うのと同じ頻度で、検査を疑う必要があるということになります。
+  </p>
+
+  <h3>いちばん危なかったもの</h3>
+  <p>
+    正規表現をシェル経由の多段エスケープで書き込んだところ、単語境界のエスケープが
+    <strong>制御文字 U+0008 としてソースに残りました</strong>。ソースを開いても
+    <code>grep</code> しても見た目に何も無く、構文エラーにもならないので型検査も通ります。
+    パターンは「バックスペースに続く <code>fetch</code>」しか見ない状態になり、
+    <span class="bad">検査が無言で死にました</span>。
+  </p>
+  <p>
+    気づけたのは、その前のループで入れた陽性対照が落ちたからです。
+    それが無ければ、外部通信を禁じる検査が何も検査しないまま緑で残っていました。
+  </p>
+</section>
+
+<section>
+  <h2>技術の構成</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>項目</th><th>選択</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>枠組み</td><td>Next.js 15 App Router</td><td><code>output: "export"</code> の完全静的。実行時費用ゼロ</td></tr>
+        <tr><td>装飾</td><td>Tailwind CSS v4</td><td><code>@theme</code> に鉄紺・銅・青磁の九色を置く。明暗の切り替えを持たない</td></tr>
+        <tr><td>試験</td><td>Vitest</td><td>純関数だけを対象にするので DOM 環境が要らない</td></tr>
+        <tr><td>図版</td><td>手書きの SVG</td><td>写真素材ゼロ。位置は式で決め、乱数は種から回す</td></tr>
+        <tr><td>OG 画像</td><td><code>next/og</code>(Satori)</td><td>ビルド時に日本語フォントを<strong>描く字の分だけ</strong>取得する</td></tr>
+        <tr><td>検品</td><td>Playwright</td><td>書き出した <code>out/</code> を実ブラウザで開いて撮る</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pull">
+    <p>
+      <strong>ビルドが通ったことと、絵が読めることは別です。</strong>
+      図を触ったループでは必ず撮って目視します。実際、暗い背景に不透明度 0.1〜0.3 の
+      線を置いたトップの図は、テストが全部緑のまま「絵に見えない」状態でした。
+    </p>
+    <p>
+      その検品の道具自体も一度壊れました。OG 画像のルートを足した結果
+      <code>out/technology</code> がディレクトリになり、静的サーバが 404 を返すように
+      なったのです。<span class="bad">404 のページを撮っても「撮影しました」と出ます。</span>
+      いまは 404 を検出したら終了コードを 1 にしてあります。
+    </p>
+  </div>
+</section>
+
+<footer class="end">
+  <p>
+    <strong>このサイトは架空の企業のポートフォリオ作品です。</strong>
+    同名・類似名の実在企業とは一切関係がなく、記載の設備・実績・沿革はすべて創作です。
+  </p>
+  <p>制作 坂田哲朗 ／ MIT License © 2026</p>
+  <p>
+    <a href="https://nanroku-seiki.8peaksstudio.com/">nanroku-seiki.8peaksstudio.com</a>
+    ・
+    <a href="https://github.com/twill3c/nanroku-seiki">GitHub</a>
+    ・
+    <a href="https://claude.ai/code/artifact/bea05cb0-19df-4448-a3a2-f6c630367e79">南麓精機の見方</a>
+  </p>
+</footer>
+
+</div>
+
+</body></html>
