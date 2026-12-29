@@ -8,8 +8,8 @@ describe("フッタとナビ(T-190 / F-16・N-06)", () => {
     expect(FLEET_FOOTER.map((f) => f.label)).toEqual([
       "MIT License",
       "GitHub",
-      "千曲精機版の見方",
-      "千曲精機版の設計図",
+      "南麓精機の見方",
+      "設計図",
       "App Menu",
     ]);
     // 著作権表示はリンクの文言に含めない(規約: MIT License © 2026 坂田哲朗 ・ …)

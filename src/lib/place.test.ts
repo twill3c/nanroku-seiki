@@ -25,12 +25,6 @@ function walk(dir: string): string[] {
 
 const OLD = /千曲|ちくま|chikuma|佐久|長野|信州|浅間|上信越|北陸新幹線/i;
 
-/**
- * 移植元を指すフッタの行だけは旧名を持ってよい。
- * リンク先の解説 2 本が実際に千曲精機のものなので、名を隠す方が嘘になる。
- */
-const ALLOWED = /^label: "千曲精機版の/;
-
 describe("所在地の移し替え(T-200・T-201 / SPEC §2)", () => {
   const shipped = walk(path.join(ROOT, "src")).filter(
     (f) => /\.(ts|tsx|css|svg)$/.test(f) && !/\.test\.ts$/.test(f),
@@ -42,7 +36,7 @@ describe("所在地の移し替え(T-200・T-201 / SPEC §2)", () => {
       stripComments(readFileSync(f, "utf8"))
         .split("\n")
         .map((l) => l.trim())
-        .filter((l) => OLD.test(l) && !ALLOWED.test(l))
+        .filter((l) => OLD.test(l))
         .map((l) => `${path.relative(ROOT, f)}: ${l}`),
     );
     expect(hits).toEqual([]);
@@ -55,10 +49,16 @@ describe("所在地の移し替え(T-200・T-201 / SPEC §2)", () => {
       expect(OLD.test(good), good).toBe(false);
   });
 
-  it("T-200 移植元の資料へのリンクは、移植元のものだと名乗る", () => {
+  it("T-200 解説 2 本が、移植元ではなくこのサイトのものを指す", () => {
+    // 期待値の出所: 設計図の原稿が、見方のアドレスを本文に持っている
+    const guide = readFileSync(path.join(ROOT, "docs/sekkeizu.html"), "utf8");
+    const href = (label: string) =>
+      FLEET_FOOTER.find((f) => f.label === label)?.href ?? "";
+    expect(href("南麓精機の見方")).toMatch(/\/artifact\/[0-9a-f-]{36}$/);
+    expect(guide).toContain(href("南麓精機の見方"));
+    // 千曲精機版の 2 本へ戻っていない
     for (const f of FLEET_FOOTER)
-      if (f.href?.includes("/artifact/"))
-        expect(f.label).toContain("千曲精機版");
+      expect(f.href, f.label).not.toMatch(/83999a9b|11e0a957/);
   });
 
   it("T-203 GitHub と LICENSE のリンクが、このサイト自身のリポジトリを指す", () => {
