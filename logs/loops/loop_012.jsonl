@@ -1,0 +1,2 @@
+{"v": "1.2", "ts": "2026-12-29T12:21:22+09:00", "project": "nanroku-seiki", "loop_id": "loop_012", "event": "loop_start", "data": {"goal": "南麓精機の文章を見直す（専門の言葉の言い換え、重なった説明）", "spec_refs": ["F-12"], "scaffold_version": "1.13.0", "agent": "claude-opus-5-6"}}
+{"v": "1.2", "ts": "2026-12-29T12:21:24+09:00", "project": "nanroku-seiki", "loop_id": "loop_012", "event": "failure", "data": {"code": "GEN-LOGIC", "severity": "S3", "detected_stage": 2, "introduced_stage": 4, "resolution": "retry", "summary": "品質保証のページで、クリーンルームの対応区画の説明が 2 回続いていた。データの文に同じ内容が入っているのに、画面側でも書いていた"}}

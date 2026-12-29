@@ -156,8 +156,7 @@ export function QualityView() {
             <p className="mt-4 text-xs leading-relaxed text-usu">
               規格 209E のクラス番号は、1 立方フィートあたりの 0.5μm 以上の粒子数
               そのものです。クラス 10000 なら 10,000 個以下。
-              当社が対応するのはこの区画で、
-              {CLEANROOM_CLASSES.find((c) => c.usClass === 10000)?.use}
+              用途は{CLEANROOM_CLASSES.find((c) => c.usClass === 10000)?.use}
             </p>
             <p className="mt-3 text-xs leading-relaxed text-usu/80">
               上記は制度の説明です。当社は架空の企業であり、

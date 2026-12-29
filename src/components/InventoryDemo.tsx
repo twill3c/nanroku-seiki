@@ -121,13 +121,13 @@ export function InventoryDemo() {
       {/* オラクルの一致をそのまま見せる */}
       <div className="panel p-5">
         <h3 className="text-xs tracking-[0.25em] text-do">
-          閉形式と実測が合っているか
+          式の答えと、数えた結果が合っているか
         </h3>
         <dl className="tabular mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-3">
-          <Row label="閉形式 1 − Φ(z)">
+          <Row label="式の答え 1 − Φ(z)">
             {(plan.theoreticalStockoutRate * 100).toFixed(2)} %
           </Row>
-          <Row label={`実測(${plan.sim.cycles.toLocaleString("en-US")} サイクル)`}>
+          <Row label={`数えた結果(${plan.sim.cycles.toLocaleString("en-US")} サイクル)`}>
             {(plan.measuredStockoutRate * 100).toFixed(2)} %
           </Row>
           <Row label="差">
@@ -140,13 +140,13 @@ export function InventoryDemo() {
         </dl>
         <p className="mt-4 text-xs leading-relaxed text-usu">
           シミュレーションは <span className="text-hanare">週ごとに</span>
-          需要を引いて足しています。閉形式の側だけが σ√L を使うので、
+          需要を引いて足しています。式の側だけが σ√L を使うので、
           この二つが合うことは
           <span className="text-hanare">
             「ばらつきはリードタイムの平方根で効く」
           </span>
           が実際に成り立っていることの検算になります。
-          まとめて一度に引くと恒等式になり、何も確かめたことになりません。
+          まとめて一度に引くと、式と同じ計算をするだけになり、確かめたことになりません。
         </p>
       </div>
 
