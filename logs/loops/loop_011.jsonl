@@ -4,3 +4,6 @@
 {"v": "1.2", "ts": "2026-12-29T12:03:58+09:00", "project": "nanroku-seiki", "loop_id": "loop_011", "event": "test_run", "data": {"command": "vitest(2 分割)", "passed": 188, "failed": 0}}
 {"v": "1.2", "ts": "2026-12-29T12:03:58+09:00", "project": "nanroku-seiki", "loop_id": "loop_011", "event": "test_run", "data": {"command": "node bin/check-production.mjs", "passed": 10, "failed": 0}}
 {"v": "1.2", "ts": "2026-12-29T12:03:58+09:00", "project": "nanroku-seiki", "loop_id": "loop_011", "event": "stage_end", "data": {"stage": 5, "stage_name": "検証", "result": "pass", "notes": "解説 2 本が公開(read: public)であることを確かめてから差し替え、本番 8 ページで新しい 2 本だけを指すことを実測"}}
+{"v": "1.2", "ts": "2026-12-29T12:03:59+09:00", "project": "nanroku-seiki", "loop_id": "loop_011", "event": "commit", "data": {"sha": "1b4783a", "kind": "feat", "message": "フッタの見方と設計図を南麓精機版へ差し替える"}}
+{"v": "1.2", "ts": "2026-12-29T12:03:59+09:00", "project": "nanroku-seiki", "loop_id": "loop_011", "event": "stage_end", "data": {"stage": 7, "stage_name": "完了", "result": "pass"}}
+{"v": "1.2", "ts": "2026-12-29T12:03:59+09:00", "project": "nanroku-seiki", "loop_id": "loop_011", "event": "loop_end", "data": {"outcome": "success", "failure_count": 1, "summary": "南麓精機版の見方と設計図を作り、フッタを差し替えて公開した。技術ページに残った古い件数も直した"}}
