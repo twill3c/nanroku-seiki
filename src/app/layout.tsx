@@ -22,7 +22,7 @@ const mono = Roboto_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE.title, template: `%s | ${SITE.title}` },
+  title: { default: SITE.title, template: SITE.titleTemplate },
   description: SITE.description,
   alternates: { canonical: "/" },
 };

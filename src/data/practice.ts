@@ -28,7 +28,7 @@ export const PRINCIPLES: readonly Principle[] = [
     title: "失敗を、直す前に記録する",
     body: "気づいた瞬間に、何がどの段階で混入したかを分類して残します。直してからまとめて書くと、どこで入ったかの情報が失われます。記録するかどうかを、作った本人が判断してはいけません。軽微なものほど残します。",
     example:
-      "このサイトの制作では 31 件の失敗を記録しました。内訳は実装の誤り 12 件、環境の癖 5 件、テストの誤検出 5 件、道具の誤用 4 件、テストの穴 3 件、仕様の不備 2 件です。",
+      "このサイトの制作では 32 件の失敗を記録しました。内訳は実装の誤り 12 件、環境の癖 5 件、テストの誤検出 5 件、道具の誤用 5 件、テストの穴 3 件、仕様の不備 2 件です。",
   },
   {
     id: "harness",
@@ -47,13 +47,13 @@ export const PRINCIPLES: readonly Principle[] = [
 ] as const;
 
 /**
- * 制作の実測値。`logs/loops/*.jsonl` を数えたもの(2026-12-29 時点)。
+ * 制作の実測値。`logs/loops/*.jsonl` を数えたもの(2026-12-31 時点)。
  * 架空の会社の実績ではなく、この作品そのものの記録である。
  */
 export const PRACTICE_STATS = {
-  loops: 12,
-  failures: 31,
-  tests: 188,
+  loops: 13,
+  failures: 32,
+  tests: 191,
   harnessEntries: 5,
 } as const;
 
@@ -62,7 +62,7 @@ export const FAILURE_BREAKDOWN = [
   { code: "GEN-LOGIC", label: "実装の誤り", count: 12 },
   { code: "TOOL-ENV", label: "環境の癖", count: 5 },
   { code: "VERIF-FALSE", label: "テストの誤検出", count: 5 },
-  { code: "TOOL-MISUSE", label: "道具の誤用", count: 4 },
+  { code: "TOOL-MISUSE", label: "道具の誤用", count: 5 },
   { code: "VERIF-GAP", label: "テストの穴", count: 3 },
   { code: "SPEC-GAP/AMB", label: "仕様の不備", count: 2 },
 ] as const;

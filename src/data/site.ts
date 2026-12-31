@@ -1,7 +1,11 @@
 import { COMPANY } from "./company";
 
+/** 検索結果に出る紹介文の書き出し(F-13)。検索結果だけを見た人が、実在の会社と思い込まないように付ける */
+export const FICTION_LEAD = `架空の会社「${COMPANY.name}」のサイトの見本です。`;
+
 export const SITE = {
-  title: COMPANY.name,
+  title: `${COMPANY.name}（架空の会社のサイトの見本）`,
+  titleTemplate: `%s | ${COMPANY.name}（架空の会社）`,
   description:
     "山梨県北杜市、八ヶ岳南麓の架空の EMS 企業。産業用ロボット向け制御基板と医療機器向けセンサモジュールの受託製造、自動化・データ分析システムの受託開発。AI による外観検査と生産計画最適化のデモを掲載しています。",
 } as const;

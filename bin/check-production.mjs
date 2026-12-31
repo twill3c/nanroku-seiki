@@ -30,6 +30,8 @@ for (const path of PAGES) {
   const checks = {
     "200": res.status === 200,
     "架空明示": html.includes("架空の企業"),
+    "題名に架空": /<title>[^<]*架空の[^<]*<[/]title>/.test(html),
+    "紹介文に架空": /<meta name="description" content="[^"]*架空の/.test(html),
     "img 0 個": !/<img[\s>]/.test(html),
     "フッタ 5 項目": (html.match(/class="sep"/g) ?? []).length === 4,
     "社名": html.includes("南麓精機") && html.includes("北杜市"),
